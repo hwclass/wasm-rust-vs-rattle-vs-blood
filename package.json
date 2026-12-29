@@ -1,0 +1,12 @@
+{
+  "name": "wasm-crossings",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node tools/test.mjs",
+    "bench": "node tools/bench.mjs",
+    "demo": "node tools/demo.mjs",
+    "report": "node tools/report.mjs"
+  }
+}

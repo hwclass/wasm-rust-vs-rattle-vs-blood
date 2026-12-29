@@ -1,0 +1,9 @@
+*.wasm binary
+*.png binary
+*.sh text eol=lf
+*.rs text eol=lf
+*.blood text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.c text eol=lf
+*.jsonl text eol=lf

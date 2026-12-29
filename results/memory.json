@@ -1,0 +1,632 @@
+[
+  {
+    "host": "wasmtime",
+    "module": "rust-wrapping",
+    "trial": 0,
+    "VmHWM": 14188,
+    "VmRSS": 14188
+  },
+  {
+    "host": "wasmer",
+    "module": "rust-wrapping",
+    "trial": 0,
+    "VmHWM": 14288,
+    "VmRSS": 14288
+  },
+  {
+    "host": "wasmtime",
+    "module": "blood-checked",
+    "trial": 0,
+    "VmHWM": 15624,
+    "VmRSS": 15624
+  },
+  {
+    "host": "node",
+    "module": "rattle-wrapping",
+    "trial": 0,
+    "VmHWM": 41544,
+    "VmRSS": 41544
+  },
+  {
+    "host": "wasmer",
+    "module": "rust-checked",
+    "trial": 0,
+    "VmHWM": 14772,
+    "VmRSS": 14772
+  },
+  {
+    "host": "wasmtime",
+    "module": "blood-wrapping",
+    "trial": 0,
+    "VmHWM": 15312,
+    "VmRSS": 15312
+  },
+  {
+    "host": "wasmer",
+    "module": "blood-wrapping",
+    "trial": 0,
+    "VmHWM": 15092,
+    "VmRSS": 15092
+  },
+  {
+    "host": "wasmer",
+    "module": "rattle-checked",
+    "trial": 0,
+    "VmHWM": 15404,
+    "VmRSS": 15404
+  },
+  {
+    "host": "wasmtime",
+    "module": "rattle-wrapping",
+    "trial": 0,
+    "VmHWM": 14212,
+    "VmRSS": 14212
+  },
+  {
+    "host": "node",
+    "module": "rust-wrapping",
+    "trial": 0,
+    "VmHWM": 41592,
+    "VmRSS": 41592
+  },
+  {
+    "host": "node",
+    "module": "rust-checked",
+    "trial": 0,
+    "VmHWM": 41804,
+    "VmRSS": 41804
+  },
+  {
+    "host": "node",
+    "module": "blood-checked",
+    "trial": 0,
+    "VmHWM": 42088,
+    "VmRSS": 42088
+  },
+  {
+    "host": "wasmtime",
+    "module": "rust-checked",
+    "trial": 0,
+    "VmHWM": 14932,
+    "VmRSS": 14932
+  },
+  {
+    "host": "wasmtime",
+    "module": "rattle-checked",
+    "trial": 0,
+    "VmHWM": 15436,
+    "VmRSS": 15436
+  },
+  {
+    "host": "node",
+    "module": "blood-wrapping",
+    "trial": 0,
+    "VmHWM": 41700,
+    "VmRSS": 41700
+  },
+  {
+    "host": "node",
+    "module": "rattle-checked",
+    "trial": 0,
+    "VmHWM": 42040,
+    "VmRSS": 42040
+  },
+  {
+    "host": "wasmer",
+    "module": "rattle-wrapping",
+    "trial": 0,
+    "VmHWM": 14284,
+    "VmRSS": 14284
+  },
+  {
+    "host": "wasmer",
+    "module": "blood-checked",
+    "trial": 0,
+    "VmHWM": 15008,
+    "VmRSS": 15008
+  },
+  {
+    "host": "wasmtime",
+    "module": "rattle-checked",
+    "trial": 1,
+    "VmHWM": 15376,
+    "VmRSS": 15376
+  },
+  {
+    "host": "wasmer",
+    "module": "blood-checked",
+    "trial": 1,
+    "VmHWM": 15008,
+    "VmRSS": 15008
+  },
+  {
+    "host": "wasmer",
+    "module": "rust-checked",
+    "trial": 1,
+    "VmHWM": 14752,
+    "VmRSS": 14752
+  },
+  {
+    "host": "wasmer",
+    "module": "rust-wrapping",
+    "trial": 1,
+    "VmHWM": 14308,
+    "VmRSS": 14308
+  },
+  {
+    "host": "node",
+    "module": "rust-checked",
+    "trial": 1,
+    "VmHWM": 41932,
+    "VmRSS": 41932
+  },
+  {
+    "host": "wasmtime",
+    "module": "rattle-wrapping",
+    "trial": 1,
+    "VmHWM": 14148,
+    "VmRSS": 14148
+  },
+  {
+    "host": "node",
+    "module": "rattle-checked",
+    "trial": 1,
+    "VmHWM": 42088,
+    "VmRSS": 42088
+  },
+  {
+    "host": "node",
+    "module": "rust-wrapping",
+    "trial": 1,
+    "VmHWM": 41640,
+    "VmRSS": 41640
+  },
+  {
+    "host": "node",
+    "module": "blood-wrapping",
+    "trial": 1,
+    "VmHWM": 41680,
+    "VmRSS": 41680
+  },
+  {
+    "host": "wasmer",
+    "module": "rattle-checked",
+    "trial": 1,
+    "VmHWM": 15400,
+    "VmRSS": 15400
+  },
+  {
+    "host": "node",
+    "module": "rattle-wrapping",
+    "trial": 1,
+    "VmHWM": 41656,
+    "VmRSS": 41656
+  },
+  {
+    "host": "wasmtime",
+    "module": "blood-checked",
+    "trial": 1,
+    "VmHWM": 15392,
+    "VmRSS": 15392
+  },
+  {
+    "host": "wasmtime",
+    "module": "rust-wrapping",
+    "trial": 1,
+    "VmHWM": 14204,
+    "VmRSS": 14204
+  },
+  {
+    "host": "node",
+    "module": "blood-checked",
+    "trial": 1,
+    "VmHWM": 41916,
+    "VmRSS": 41916
+  },
+  {
+    "host": "wasmer",
+    "module": "blood-wrapping",
+    "trial": 1,
+    "VmHWM": 15104,
+    "VmRSS": 15104
+  },
+  {
+    "host": "wasmtime",
+    "module": "rust-checked",
+    "trial": 1,
+    "VmHWM": 14864,
+    "VmRSS": 14864
+  },
+  {
+    "host": "wasmer",
+    "module": "rattle-wrapping",
+    "trial": 1,
+    "VmHWM": 14292,
+    "VmRSS": 14292
+  },
+  {
+    "host": "wasmtime",
+    "module": "blood-wrapping",
+    "trial": 1,
+    "VmHWM": 15384,
+    "VmRSS": 15384
+  },
+  {
+    "host": "node",
+    "module": "rust-wrapping",
+    "trial": 2,
+    "VmHWM": 41696,
+    "VmRSS": 41696
+  },
+  {
+    "host": "wasmtime",
+    "module": "rattle-checked",
+    "trial": 2,
+    "VmHWM": 15328,
+    "VmRSS": 15328
+  },
+  {
+    "host": "wasmtime",
+    "module": "blood-checked",
+    "trial": 2,
+    "VmHWM": 15392,
+    "VmRSS": 15392
+  },
+  {
+    "host": "wasmtime",
+    "module": "blood-wrapping",
+    "trial": 2,
+    "VmHWM": 15216,
+    "VmRSS": 15216
+  },
+  {
+    "host": "wasmer",
+    "module": "rust-wrapping",
+    "trial": 2,
+    "VmHWM": 14308,
+    "VmRSS": 14308
+  },
+  {
+    "host": "node",
+    "module": "rattle-wrapping",
+    "trial": 2,
+    "VmHWM": 41676,
+    "VmRSS": 41676
+  },
+  {
+    "host": "wasmtime",
+    "module": "rust-checked",
+    "trial": 2,
+    "VmHWM": 14904,
+    "VmRSS": 14904
+  },
+  {
+    "host": "wasmer",
+    "module": "blood-wrapping",
+    "trial": 2,
+    "VmHWM": 15112,
+    "VmRSS": 15112
+  },
+  {
+    "host": "wasmer",
+    "module": "rust-checked",
+    "trial": 2,
+    "VmHWM": 14728,
+    "VmRSS": 14728
+  },
+  {
+    "host": "wasmer",
+    "module": "rattle-wrapping",
+    "trial": 2,
+    "VmHWM": 14280,
+    "VmRSS": 14280
+  },
+  {
+    "host": "node",
+    "module": "rattle-checked",
+    "trial": 2,
+    "VmHWM": 42024,
+    "VmRSS": 42024
+  },
+  {
+    "host": "node",
+    "module": "blood-wrapping",
+    "trial": 2,
+    "VmHWM": 41660,
+    "VmRSS": 41660
+  },
+  {
+    "host": "wasmer",
+    "module": "rattle-checked",
+    "trial": 2,
+    "VmHWM": 15372,
+    "VmRSS": 15372
+  },
+  {
+    "host": "node",
+    "module": "blood-checked",
+    "trial": 2,
+    "VmHWM": 42008,
+    "VmRSS": 42008
+  },
+  {
+    "host": "wasmer",
+    "module": "blood-checked",
+    "trial": 2,
+    "VmHWM": 15120,
+    "VmRSS": 15120
+  },
+  {
+    "host": "wasmtime",
+    "module": "rust-wrapping",
+    "trial": 2,
+    "VmHWM": 13936,
+    "VmRSS": 13936
+  },
+  {
+    "host": "wasmtime",
+    "module": "rattle-wrapping",
+    "trial": 2,
+    "VmHWM": 14216,
+    "VmRSS": 14216
+  },
+  {
+    "host": "node",
+    "module": "rust-checked",
+    "trial": 2,
+    "VmHWM": 41908,
+    "VmRSS": 41908
+  },
+  {
+    "host": "wasmtime",
+    "module": "blood-checked",
+    "trial": 3,
+    "VmHWM": 15456,
+    "VmRSS": 15456
+  },
+  {
+    "host": "node",
+    "module": "blood-checked",
+    "trial": 3,
+    "VmHWM": 42160,
+    "VmRSS": 42160
+  },
+  {
+    "host": "wasmtime",
+    "module": "blood-wrapping",
+    "trial": 3,
+    "VmHWM": 15308,
+    "VmRSS": 15308
+  },
+  {
+    "host": "node",
+    "module": "rattle-wrapping",
+    "trial": 3,
+    "VmHWM": 41456,
+    "VmRSS": 41456
+  },
+  {
+    "host": "wasmer",
+    "module": "rust-wrapping",
+    "trial": 3,
+    "VmHWM": 14280,
+    "VmRSS": 14280
+  },
+  {
+    "host": "node",
+    "module": "rattle-checked",
+    "trial": 3,
+    "VmHWM": 42012,
+    "VmRSS": 42012
+  },
+  {
+    "host": "wasmtime",
+    "module": "rattle-wrapping",
+    "trial": 3,
+    "VmHWM": 14152,
+    "VmRSS": 14152
+  },
+  {
+    "host": "wasmer",
+    "module": "rattle-wrapping",
+    "trial": 3,
+    "VmHWM": 14292,
+    "VmRSS": 14292
+  },
+  {
+    "host": "wasmer",
+    "module": "blood-checked",
+    "trial": 3,
+    "VmHWM": 15068,
+    "VmRSS": 15068
+  },
+  {
+    "host": "wasmer",
+    "module": "blood-wrapping",
+    "trial": 3,
+    "VmHWM": 15092,
+    "VmRSS": 15092
+  },
+  {
+    "host": "wasmtime",
+    "module": "rust-checked",
+    "trial": 3,
+    "VmHWM": 14808,
+    "VmRSS": 14808
+  },
+  {
+    "host": "node",
+    "module": "rust-wrapping",
+    "trial": 3,
+    "VmHWM": 41508,
+    "VmRSS": 41508
+  },
+  {
+    "host": "wasmtime",
+    "module": "rattle-checked",
+    "trial": 3,
+    "VmHWM": 15296,
+    "VmRSS": 15296
+  },
+  {
+    "host": "wasmtime",
+    "module": "rust-wrapping",
+    "trial": 3,
+    "VmHWM": 14192,
+    "VmRSS": 14192
+  },
+  {
+    "host": "node",
+    "module": "blood-wrapping",
+    "trial": 3,
+    "VmHWM": 41840,
+    "VmRSS": 41840
+  },
+  {
+    "host": "node",
+    "module": "rust-checked",
+    "trial": 3,
+    "VmHWM": 41896,
+    "VmRSS": 41896
+  },
+  {
+    "host": "wasmer",
+    "module": "rattle-checked",
+    "trial": 3,
+    "VmHWM": 15408,
+    "VmRSS": 15408
+  },
+  {
+    "host": "wasmer",
+    "module": "rust-checked",
+    "trial": 3,
+    "VmHWM": 14764,
+    "VmRSS": 14764
+  },
+  {
+    "host": "wasmtime",
+    "module": "blood-checked",
+    "trial": 4,
+    "VmHWM": 15536,
+    "VmRSS": 15536
+  },
+  {
+    "host": "node",
+    "module": "rust-checked",
+    "trial": 4,
+    "VmHWM": 41968,
+    "VmRSS": 41968
+  },
+  {
+    "host": "wasmer",
+    "module": "blood-wrapping",
+    "trial": 4,
+    "VmHWM": 15096,
+    "VmRSS": 15096
+  },
+  {
+    "host": "wasmtime",
+    "module": "rattle-wrapping",
+    "trial": 4,
+    "VmHWM": 14132,
+    "VmRSS": 14132
+  },
+  {
+    "host": "wasmtime",
+    "module": "blood-wrapping",
+    "trial": 4,
+    "VmHWM": 15328,
+    "VmRSS": 15328
+  },
+  {
+    "host": "wasmer",
+    "module": "rust-wrapping",
+    "trial": 4,
+    "VmHWM": 14296,
+    "VmRSS": 14296
+  },
+  {
+    "host": "wasmer",
+    "module": "rattle-wrapping",
+    "trial": 4,
+    "VmHWM": 14292,
+    "VmRSS": 14292
+  },
+  {
+    "host": "wasmer",
+    "module": "rattle-checked",
+    "trial": 4,
+    "VmHWM": 15372,
+    "VmRSS": 15372
+  },
+  {
+    "host": "wasmtime",
+    "module": "rust-wrapping",
+    "trial": 4,
+    "VmHWM": 14144,
+    "VmRSS": 14144
+  },
+  {
+    "host": "wasmer",
+    "module": "rust-checked",
+    "trial": 4,
+    "VmHWM": 14756,
+    "VmRSS": 14756
+  },
+  {
+    "host": "wasmer",
+    "module": "blood-checked",
+    "trial": 4,
+    "VmHWM": 15104,
+    "VmRSS": 15104
+  },
+  {
+    "host": "node",
+    "module": "blood-wrapping",
+    "trial": 4,
+    "VmHWM": 41836,
+    "VmRSS": 41836
+  },
+  {
+    "host": "wasmtime",
+    "module": "rattle-checked",
+    "trial": 4,
+    "VmHWM": 15440,
+    "VmRSS": 15440
+  },
+  {
+    "host": "node",
+    "module": "rattle-wrapping",
+    "trial": 4,
+    "VmHWM": 41616,
+    "VmRSS": 41616
+  },
+  {
+    "host": "node",
+    "module": "blood-checked",
+    "trial": 4,
+    "VmHWM": 41920,
+    "VmRSS": 41920
+  },
+  {
+    "host": "node",
+    "module": "rust-wrapping",
+    "trial": 4,
+    "VmHWM": 41584,
+    "VmRSS": 41584
+  },
+  {
+    "host": "wasmtime",
+    "module": "rust-checked",
+    "trial": 4,
+    "VmHWM": 14792,
+    "VmRSS": 14792
+  },
+  {
+    "host": "node",
+    "module": "rattle-checked",
+    "trial": 4,
+    "VmHWM": 42088,
+    "VmRSS": 42088
+  }
+]

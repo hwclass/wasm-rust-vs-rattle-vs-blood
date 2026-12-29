@@ -1,0 +1,7 @@
+/build/
+local/
+.toolchain/
+node_modules/
+.DS_Store
+.engines/
+__pycache__/

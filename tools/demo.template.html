@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wasm Crossings • Rust, Rattle & Blood</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#132831;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1100px,93%);margin:auto;padding:30px 0}header,.line,.controls,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #bdc9c5;padding-bottom:14px}
+.tag,small,label{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+.tag{color:#006c5b}h1{font-size:clamp(36px,5vw,65px);letter-spacing:-.065em;line-height:1.05;margin:25px 0 8px}
+p{margin:8px 0 16px;color:#425962}h2{font-size:21px;margin:0;letter-spacing:-.035em}
+.controls{background:white;border:1px solid #d4deda;padding:16px 20px;border-radius:14px;margin:22px 0;align-items:end}
+label{display:grid;gap:5px;flex:1}select,button{font:600 15px system-ui;padding:12px 14px;min-height:46px;border:1px solid #cad6d4;border-radius:8px;background:#fff;color:inherit;cursor:pointer}
+button{background:#006856;color:#fff;border:0;padding:12px 25px}button:disabled{opacity:.55}
+.grid{display:grid;grid-template-columns:36% 1fr;gap:20px}section,figure{margin:0;border:1px solid #d4deda;background:white;border-radius:14px;padding:20px;min-width:0}
+figure{background:#0e2031;color:white;display:flex;flex-direction:column;justify-content:space-between;border:none}
+canvas{display:block;width:100%;image-rendering:pixelated;margin:8px auto}figcaption{font:14px ui-monospace,monospace;color:#81ebd2}
+#status{color:#006856;font-size:14px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:12px}
+th,td{text-align:right;padding:10px 4px;border-bottom:1px solid #dde4e3}th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:#485d62;font-weight:600}td:first-child{font-weight:700}
+td:nth-child(2){width:34%;font-weight:700}i{display:block;height:6px;background:#07856f;border-radius:2px;margin-top:4px}
+#download{background:none;color:#006856;padding:0;min-height:24px;font-size:14px;text-decoration:underline}
+.note{font-size:14px;margin:16px 0 0}footer{margin-top:20px;font-size:14px;align-items:start}footer>div{flex:1;min-width:235px}details{margin-top:12px}summary{cursor:pointer}
+@media(max-width:760px){main{padding:18px 0}.grid{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}select,button{width:100%;min-width:0;padding:9px 6px;font-size:14px}label{min-width:0}.grid section{padding:12px}canvas{max-width:330px}td{font-size:14px}th{font-size:11px}#download{width:auto}.line{gap:6px}header{gap:6px}small,.tag{font-size:11px}}
+</style>
+<main>
+<header><span class="tag">Wasm Crossings &nbsp; / &nbsp; 01</span><small>Rust &nbsp;·&nbsp; Rattle &nbsp;·&nbsp; Blood</small></header>
+<h1>How often should you call Wasm?</h1>
+<p>Compute the same 40,960 pixels in three toolchains. Change the number of calls and time the result in your browser.</p>
+<div class="controls">
+<label>Arithmetic<select id="mode"><option value="checked">Checked</option><option value="wrapping">Wrapping</option></select></label>
+<label>Iteration cap<select id="cap"><option>96</option><option>8</option></select></label>
+<label>Calls per image<select id="route"><option value="frame">1 · Frame</option><option value="row">160 · Rows</option><option value="pixel">40,960 · Pixels</option></select></label>
+<button id="run">Run benchmark</button>
+</div>
+<div class="grid">
+<figure><div class="line"><small>MANDELBROT</small><small>256 × 160</small></div><canvas width="256" height="160" aria-label="Mandelbrot set computed in WebAssembly"></canvas><figcaption id="sum"></figcaption></figure>
+<section><div class="line"><h2>On this device</h2><span id="status" role="status"></span></div>
+<table><thead><tr><th>Toolchain</th><th>Median · ms</th><th>p95 · ms</th><th id="metric">gzip · B</th></tr></thead><tbody></tbody></table>
+<div class="line" style="margin-top:12px"><select id="size" aria-label="Module encoding"><option value="gzip">gzip 9</option><option value="brotli">Brotli 11</option><option value="raw">Raw Wasm</option></select><button id="download" disabled>Save run as JSON</button></div>
+<p class="note" id="explain"></p>
+</section>
+</div>
+<footer><div><b>What is timed?</b><p>One iteration sum per image. The pixel and row paths sum partial results in JavaScript. Drawing and validation run separately. Shorter bars mean less time.</p></div>
+<div><b>What ships?</b><p>Sizes cover one binary. This offline demo embeds all six. The Rattle build uses an unofficial LLVM backend without proof checking. Blood is pre-alpha.</p></div></footer>
+<details><summary>Method and build details</summary><p>Rust 1.93.0 · Rattle 3237c1496 via midagedev/rattle-wasm-llvm · Blood 0.0.25. All modules receive a final Binaryen 134 optimization pass. Each run checks every pixel and row against JavaScript, warms up four rounds, then shuffles three toolchains over 21 rounds of three images each. The table reports batch time divided by three. Byte counts were computed in Node. Keep the tab in front. Browser timer precision and background work affect small gaps.</p></details>
+</main>
+<script>
+'use strict';
+/*CORE*/
+const data=/*DATA*/;
+const $=s=>document.querySelector(s);
+const mode=$('#mode'),cap=$('#cap'),route=$('#route'),size=$('#size'),run=$('#run'),save=$('#download');
+const statusLine=$('#status');
+let selected,ref,result;
+function table() {
+  const key=size.value;
+  $('#metric').textContent=key+' · B';
+  const max=result?Math.max(...result.map(r=>r.median)):1;
+  $('tbody').innerHTML=selected.map((m,i)=>{
+    const r=result?.[i];
+    return '<tr><td>'+languages[i]+'</td><td>'+(r?r.median.toFixed(3)+'<i style="width:'+100*r.median/max+'%"></i>':'…')+'</td><td>'+(r?r.p95.toFixed(3):'…')+'</td><td>'+m[key].toLocaleString('en-US')+'</td></tr>';
+  }).join('');
+}
+function preview(){
+  result=null;save.disabled=true;
+  selected=data.filter(m=>m.id.endsWith(mode.value));
+  ref=reference(+cap.value);
+  for (const m of selected) {
+    m.e??=instantiate(new WebAssembly.Module(Uint8Array.from(atob(m.b64),c=>c.charCodeAt(0))));
+    check(m.e,ref,m.id);
+  }
+  const ctx=$('canvas').getContext('2d'), img=ctx.createImageData(W,H);
+  for(let j=0;j<W*H;j++){
+    const v=selected[0].e.pixel(j%W,Math.floor(j/W),ref.limit);
+    const f=Math.min(1,Math.log(v)/Math.log(ref.limit));
+    img.data.set(v===ref.limit?[14,32,49,255]:[25+210*f**3,67+190*f,133+100*Math.sin(f*3),255],j*4);
+  }
+  ctx.putImageData(img,0,0);
+  $('#sum').textContent='Sum  '+ref.total.toLocaleString('en-US')+'  /  3 of 3 matched';
+  $('#explain').textContent=(mode.value==='wrapping'?'Overflow wraps.':'Overflow triggers a failure.')+' All inputs stay in range. '+(route.value==='frame'?'Wasm computes the entire sum.':'JavaScript adds the returned '+(route.value==='row'?'row sums.':'pixel values.'));
+  statusLine.textContent='Verified · ready to run';table();
+}
+const pause=()=>new Promise(resolve=>setTimeout(resolve,0));
+async function benchmark(){
+  const controls=[mode,cap,route,run,save];
+  controls.forEach(c=>c.disabled=true);result=null;table();
+  try {
+    const shuffle=scheduler(4137);
+    const work=selected.map(m=>({id:m.id,fn:jobs(m.e,ref.limit)[route.value],samples:[]}));
+    for(let i=-4;i<21;i++){
+      statusLine.textContent=i<0?'Warming up…':'Round '+(i+1)+' / 21';
+      await pause();
+      for(const w of shuffle(work)){
+        const t=measure(w.fn,ref.total,3);
+        if(i>=0)w.samples.push(t);
+      }
+    }
+    result=work.map(w=>({id:w.id,...stats(w.samples)}));
+    statusLine.textContent='21 rounds · verified';table();
+  }catch(err){statusLine.textContent=err.message}
+  finally {controls.forEach(c=>c.disabled=false);save.disabled=!result}
+}
+save.onclick=()=>{
+  const payload={userAgent:navigator.userAgent,limit:ref.limit,total:ref.total,path:route.value,units:'ms per image',batch:3,warmups:4,rounds:21,seed:4137,result,
+    modules:selected.map(({b64,e,...meta})=>meta)};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  a.download='wasm-'+mode.value+'-'+cap.value+'-'+route.value+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+for(const s of [mode,cap,route])s.onchange=preview;
+size.onchange=table;run.onclick=benchmark;
+try {preview()} catch(err){statusLine.textContent=err.message;run.disabled=true}
+</script></html>

@@ -1,0 +1,6 @@
+Package {
+    name: "crossings"
+    version: "0.1.0"
+    entry: "crossings.frame"
+    ffi: Ffi { symbols: ["pixel", "row", "frame"] }
+}

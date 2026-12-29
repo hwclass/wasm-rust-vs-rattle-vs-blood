@@ -1,0 +1,41 @@
+namespace crossings
+
+@export("pixel")
+pub fn pixel(x: i32, y: i32, limit: i32) -> i32 {
+    let cx: i32 = x * 52 - 9216
+    let cy: i32 = y * 52 - 4160
+    let a: i32 = 0
+    let b: i32 = 0
+    let n: i32 = 0
+    while n < limit {
+        let aa: i32 = a * a
+        let bb: i32 = b * b
+        if aa + bb > 67108864 { break }
+        b = (2 * a * b) / 4096 + cy
+        a = (aa - bb) / 4096 + cx
+        n += 1
+    }
+    n
+}
+
+@export("row")
+pub fn row(y: i32, limit: i32) -> i32 {
+    let x: i32 = 0
+    let total: i32 = 0
+    while x < 256 {
+        total += pixel(x, y, limit)
+        x += 1
+    }
+    total
+}
+
+@export("frame")
+pub fn frame(limit: i32) -> i32 {
+    let y: i32 = 0
+    let total: i32 = 0
+    while y < 160 {
+        total += row(y, limit)
+        y += 1
+    }
+    total
+}

@@ -1,0 +1,85 @@
+{
+  "created": "2026-12-27T23:59:37.200636+00:00",
+  "source": "modules",
+  "mode": "full",
+  "seed": 9271,
+  "engines": [
+    "wasmtime",
+    "wasmer",
+    "node"
+  ],
+  "host": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "system": "Linux",
+    "release": "6.18.64",
+    "arch": "x86_64",
+    "python": "3.12.16",
+    "logical_cpus": 9,
+    "runtimes": {
+      "wasmtime": {
+        "version": "52.0.1",
+        "archive_sha256": "a700878350b2bd6ac51396504acb7c5ef89817dd8e72f9e8a7be5888396c65e2",
+        "executable": "ee4ac172f5880ba30c9763007d3ed22429d825687c8f1ee92103ca2679a0f529"
+      },
+      "wasmer": {
+        "version": "7.6.0",
+        "archive_sha256": "82f7efcd2af16a79498d2edde4ea1b6588440c88e7ec82560feea92f6fd5c417",
+        "executable": "a70c55f9b7f26c6edd27850564299a578aac18fb2314545c68a4baa59c5d1c0c"
+      },
+      "node": {
+        "version": "24.24.0",
+        "v8": "13.6.233.17-node.66",
+        "script": "b0ad96681498498d3afc3ffab722fde5302fe308229b7e0a1df9dba731260ac0"
+      }
+    },
+    "cc": "cc (Debian 14.2.0-19) 14.2.0"
+  },
+  "modules": {
+    "rust-checked": {
+      "sha256": "eb68f78a35d44d67a8f2de6f90bbc979cc8db939ca2e99313db10dc15cf322b7",
+      "raw": 1485,
+      "bundled": true
+    },
+    "rattle-checked": {
+      "sha256": "8d59c3176935ff6562d727ef2f4db6d65b6fa2ce6b8f31973fc2f9e9b8de6054",
+      "raw": 2363,
+      "bundled": true
+    },
+    "blood-checked": {
+      "sha256": "e6d3ac209dd20894229a6a3851c4b8eaa5106519a7643cb7fa88adb3bcc7bd10",
+      "raw": 3115,
+      "bundled": true
+    },
+    "rust-wrapping": {
+      "sha256": "7185778c1c2b3c8956ad1f028601663cab0d85709ec1f506f602ace4940d739e",
+      "raw": 583,
+      "bundled": true
+    },
+    "rattle-wrapping": {
+      "sha256": "0db884e6974ac8f26bd21828a7608cb8718799b3e34672d62160d3c5c8466dbb",
+      "raw": 540,
+      "bundled": true
+    },
+    "blood-wrapping": {
+      "sha256": "b47ebc4d2e9700c2b49a455686a0e078462ad5b7cb27c4d15bd5787caffb2a91",
+      "raw": 2642,
+      "bundled": true
+    }
+  },
+  "cold_runs": 21,
+  "blocks": 3,
+  "rounds": 11,
+  "warmups": 4,
+  "batch": 3,
+  "limits": [
+    8,
+    96
+  ],
+  "paths": [
+    "frame",
+    "row",
+    "pixel"
+  ],
+  "units": "milliseconds",
+  "cold_limit": 96
+}
